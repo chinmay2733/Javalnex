@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your agency</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 2rem auto; padding: 0 1rem; }
+  input, textarea, button { font: inherit; width: 100%; box-sizing: border-box; padding: .7rem; margin: .3rem 0; }
+</style>
+</head>
+<body>
+<h1>Your agency</h1>
+<p id="msg" role="status"></p>
+
+<form id="auth">
+  <input id="email" type="email" placeholder="Email" required>
+  <input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required>
+  <button value="in">Sign in</button>
+  <button value="up">Create account</button>
+</form>
+
+<form id="agency" hidden>
+  <input id="name" placeholder="Agency name" required>
+  <input id="website" placeholder="Website">
+  <input id="niche" placeholder="Creator niche, e.g. fitness">
+  <textarea id="target_brands" placeholder="Brands you want to work with"></textarea>
+  <button>Save agency</button>
+  <button type="button" id="out">Sign out</button>
+</form>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL = 'PASTE_PROJECT_URL';
+const SUPABASE_KEY = 'PASTE_PUBLISHABLE_KEY';
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const $ = id => document.getElementById(id);
+const fields = ['name', 'website', 'niche', 'target_brands'];
+const say = text => $('msg').textContent = text;
+
+async function show() {
+  const { data: { session } } = await db.auth.getSession();
+  $('auth').hidden = !!session;
+  $('agency').hidden = !session;
+  $('agency').reset();
+  if (!session) return;
+  const { data, error } = await db.from('agencies').select('*').maybeSingle();
+  if (error) return say(error.message);
+  if (data) fields.forEach(f => $(f).value = data[f] || '');
+}
+
+$('auth').onsubmit = async e => {
+  e.preventDefault();
+  const creds = { email: $('email').value, password: $('password').value };
+  const { error } = e.submitter.value === 'up'
+    ? await db.auth.signUp(creds)
+    : await db.auth.signInWithPassword(creds);
+  say(error ? error.message : '');
+  show();
+};
+
+$('agency').onsubmit = async e => {
+  e.preventDefault();
+  const { data: { user } } = await db.auth.getUser();
+  const row = { owner_id: user.id };
+  fields.forEach(f => row[f] = $(f).value.trim());
+  const { error } = await db.from('agencies').upsert(row, { onConflict: 'owner_id' });
+  say(error ? error.message : 'Agency saved.');
+};
+
+$('out').onclick = async () => { await db.auth.signOut(); say(''); show(); };
+show();
+</script>
+</body>
+</html>
