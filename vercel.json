@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/agency.html", "permanent": false }
+  ]
+}
