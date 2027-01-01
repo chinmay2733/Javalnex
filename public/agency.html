@@ -85,7 +85,6 @@ progress{width:100%;height:6px;accent-color:var(--mint);margin-top:1rem}
 @media(max-width:760px){body{grid-template-columns:1fr}.hero{padding:1.5rem}}
 </style>
 </head>
-  <script src="creators.js"></script>
 <body>
 <section class="hero">
   <div class="brand">
@@ -228,4 +227,10 @@ $('out').onclick = async () => { await db.auth.signOut(); say(''); show(); };
 if (db) show();
 </script>
 </body>
+  $('out').onclick = async () => { await db.auth.signOut(); say(''); show(); };
+if (db) show();
+</script>
+<script src="creators.js"></script>
+</body>
+
 </html>
