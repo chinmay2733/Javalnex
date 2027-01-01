@@ -3,78 +3,191 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your agency</title>
+<title>Javal Next | Brand deals for creator agencies</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%2312343b'/%3E%3Cpath d='M23 10v14a7 7 0 0 1-13 3' fill='none' stroke='%2370d6bd' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='30' cy='11' r='3.5' fill='%23e6c584'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: system-ui, sans-serif; max-width: 28rem; margin: 2rem auto; padding: 0 1rem; }
-  input, textarea, button { font: inherit; width: 100%; box-sizing: border-box; padding: .7rem; margin: .3rem 0; }
+:root{--ink:#14262c;--muted:#5d7076;--bg:#f3f6f5;--card:#fff;--line:#d8e1df;--petrol:#0f2d34;--mint:#70d6bd;--gold:#e6c584;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--ink:#e8f1ef;--muted:#93a9ad;--bg:#0c1c21;--card:#132a31;--line:#27444c}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh}
+h1,h2,.brand{font-family:Sora,system-ui,sans-serif;line-height:1.2}
+.hero{background:radial-gradient(circle at 75% 55%,#1d5158,var(--petrol) 65%);color:#eef7f5;padding:2.5rem;display:flex;flex-direction:column;justify-content:space-between;gap:1.5rem}
+.brand{display:flex;align-items:center;gap:.7rem;font-weight:700;font-size:1.2rem}
+h1{font-size:clamp(1.8rem,3.4vw,2.9rem);margin:0 0 .6rem}
+.hero p{color:#b5cfcc;margin:0;max-width:34rem}
+.flow{width:100%;max-height:18rem}
+.flow path{fill:none;stroke:#4f8a87;stroke-width:1.5;stroke-dasharray:5 7;animation:run 2s linear infinite}
+.flow path.on{stroke:var(--gold);stroke-width:3}
+.node{cursor:pointer;outline:none}
+.node circle,.node rect{fill:#163f46;stroke:var(--mint);stroke-width:1.5;transition:fill .2s}
+.node:hover>*:first-child,.node:focus>*:first-child{fill:#2d6a6a}
+.flow text{fill:#eef7f5;font-size:11px;text-anchor:middle;pointer-events:none}
+@keyframes run{to{stroke-dashoffset:-24}}
+@media(prefers-reduced-motion:reduce){.flow path{animation:none}}
+main{display:flex;align-items:center;justify-content:center;padding:2rem}
+.panel{width:100%;max-width:26rem}
+h2{margin:0 0 1rem;font-size:1.6rem}
+label{display:block;font-weight:500;font-size:.9rem;margin-top:.8rem}
+input,textarea{width:100%;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:.8rem;margin-top:.3rem}
+input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--mint);outline-offset:1px}
+button{width:100%;font:700 1rem 'DM Sans',system-ui,sans-serif;border:0;border-radius:10px;padding:.85rem;margin-top:1rem;background:var(--petrol);color:#fff;cursor:pointer;box-shadow:0 0 0 1px #3d7a78}
+button:hover{filter:brightness(1.2)}
+button:disabled{opacity:.6}
+.tabs{display:flex;gap:.25rem;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.25rem;margin-bottom:1rem}
+.tabs button{margin:0;background:none;box-shadow:none;color:var(--muted);padding:.55rem}
+.tabs button[aria-pressed=true]{background:var(--petrol);color:#fff}
+.link{background:none;box-shadow:none;color:var(--muted)}
+#msg{color:var(--ink);border-left:3px solid var(--gold);padding-left:.7rem}
+#msg:empty{display:none}
+.preview{background:linear-gradient(135deg,#12343b,#1f5a5c);color:#fff;border-radius:16px;padding:1.2rem;overflow-wrap:anywhere}
+.preview small{color:#b5cfcc;display:block}
+.chips span{display:inline-block;border:1px solid var(--gold);border-radius:99px;padding:.1rem .7rem;margin:.5rem .3rem 0 0;font-size:.8rem}
+progress{width:100%;height:6px;accent-color:var(--mint);margin-top:1rem}
+@media(max-width:760px){body{grid-template-columns:1fr}.hero{padding:1.5rem}}
 </style>
 </head>
 <body>
-<h1>Your agency</h1>
-<p id="msg" role="status"></p>
+<section class="hero">
+  <div class="brand">
+    <svg width="42" height="42" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#eef7f5"/><path d="M23 10v14a7 7 0 0 1-13 3" fill="none" stroke="#12343b" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="11" r="3.5" fill="#c79a45"/></svg>
+    Javal Next
+  </div>
+  <div>
+    <h1>Your creators, in front of the right brands.</h1>
+    <p>The workspace for creator agencies to organise their profile and brand goals.</p>
+  </div>
+  <svg class="flow" viewBox="0 0 360 220" aria-label="Creators connecting through your agency to brands">
+    <path id="p1" d="M60 40C120 40 120 110 180 110"/><path id="p2" d="M60 110H180"/><path id="p3" d="M60 180C120 180 120 110 180 110"/>
+    <path id="p4" d="M180 110C240 110 240 40 300 40"/><path id="p5" d="M180 110H300"/><path id="p6" d="M180 110C240 110 240 180 300 180"/>
+    <g class="node" tabindex="0" data-p="p1 p4"><circle cx="60" cy="40" r="28"/><text x="60" y="44">Fitness</text></g>
+    <g class="node" tabindex="0" data-p="p2 p5"><circle cx="60" cy="110" r="28"/><text x="60" y="114">Food</text></g>
+    <g class="node" tabindex="0" data-p="p3 p6"><circle cx="60" cy="180" r="28"/><text x="60" y="184">Travel</text></g>
+    <g class="node" tabindex="0" data-p="p1 p2 p3 p4 p5 p6"><circle cx="180" cy="110" r="38"/><text x="180" y="114">Your agency</text></g>
+    <g class="node" tabindex="0" data-p="p4 p1"><rect x="272" y="16" width="64" height="48" rx="10"/><text x="304" y="44">Activewear</text></g>
+    <g class="node" tabindex="0" data-p="p5 p2"><rect x="272" y="86" width="64" height="48" rx="10"/><text x="304" y="114">Snacks</text></g>
+    <g class="node" tabindex="0" data-p="p6 p3"><rect x="272" y="156" width="64" height="48" rx="10"/><text x="304" y="184">Luggage</text></g>
+  </svg>
+  <p><small>Example connections. Tap a circle or square to trace one.</small></p>
+</section>
 
-<form id="auth">
-  <input id="email" type="email" placeholder="Email" required>
-  <input id="password" type="password" placeholder="Password (6+ characters)" minlength="6" required>
-  <button value="in">Sign in</button>
-  <button value="up">Create account</button>
-</form>
+<main><div class="panel">
+  <p id="msg" role="status"></p>
 
-<form id="agency" hidden>
-  <input id="name" placeholder="Agency name" required>
-  <input id="website" placeholder="Website">
-  <input id="niche" placeholder="Creator niche, e.g. fitness">
-  <textarea id="target_brands" placeholder="Brands you want to work with"></textarea>
-  <button>Save agency</button>
-  <button type="button" id="out">Sign out</button>
-</form>
+  <form id="auth" onsubmit="return false">
+    <h2 id="title">Welcome back</h2>
+    <div class="tabs">
+      <button type="button" data-mode="in" aria-pressed="true">Sign in</button>
+      <button type="button" data-mode="up" aria-pressed="false">Create account</button>
+    </div>
+    <label>Email<input id="email" type="email" autocomplete="email" required></label>
+    <label>Password (6+ characters)<input id="password" type="password" minlength="6" required></label>
+    <button id="go">Sign in</button>
+  </form>
+
+  <form id="agency" onsubmit="return false" hidden>
+    <h2>Your agency profile</h2>
+    <div class="preview">
+      <h2 id="vName"></h2><small id="vNiche"></small><small id="vWeb"></small>
+      <div class="chips" id="vBrands"></div>
+      <progress id="meter" max="4" value="0" aria-label="Profile completeness"></progress>
+      <small id="done"></small>
+    </div>
+    <label>Agency name<input id="name" required></label>
+    <label>Website<input id="website"></label>
+    <label>Creator niche<input id="niche" placeholder="e.g. fitness"></label>
+    <label>Target brands (separate with commas)<textarea id="target_brands" rows="3"></textarea></label>
+    <button>Save profile</button>
+    <button type="button" class="link" id="out">Sign out</button>
+  </form>
+</div></main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const SUPABASE_URL = 'https://prjspdduamqevesllavb.supabase.co';
 const SUPABASE_KEY = 'sb_publishable_vwNnpMSPOnSBcXsJ1v773g_cKNpaNCA';
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 const $ = id => document.getElementById(id);
-const fields = ['name', 'website', 'niche', 'target_brands'];
 const say = text => $('msg').textContent = text;
+const fields = ['name', 'website', 'niche', 'target_brands'];
+let db, mode = 'in';
+
+try {
+  if (!SUPABASE_KEY.startsWith('sb_publishable_') && !SUPABASE_KEY.startsWith('eyJ')) throw new Error('Check your publishable key.');
+  db = supabase.createClient(new URL(SUPABASE_URL.trim()).origin, SUPABASE_KEY.trim());
+} catch (err) {
+  say('Setup problem: ' + err.message);
+}
+
+document.querySelectorAll('.node').forEach(node => {
+  const light = () => document.querySelectorAll('.flow path').forEach(p =>
+    p.classList.toggle('on', node.dataset.p.split(' ').includes(p.id)));
+  node.onpointerenter = node.onclick = node.onfocus = light;
+});
+
+document.querySelectorAll('[data-mode]').forEach(tab => tab.onclick = () => {
+  mode = tab.dataset.mode;
+  document.querySelectorAll('[data-mode]').forEach(t => t.setAttribute('aria-pressed', t === tab));
+  $('title').textContent = mode === 'up' ? 'Start your workspace' : 'Welcome back';
+  $('go').textContent = tab.textContent;
+  say('');
+});
+
+function preview() {
+  $('vName').textContent = $('name').value || 'Your agency name';
+  $('vNiche').textContent = $('niche').value || 'Add your creator niche';
+  $('vWeb').textContent = $('website').value;
+  $('vBrands').replaceChildren(...$('target_brands').value.split(',').filter(b => b.trim()).map(b => {
+    const chip = document.createElement('span');
+    chip.textContent = b.trim();
+    return chip;
+  }));
+  const filled = fields.filter(f => $(f).value.trim()).length;
+  $('meter').value = filled;
+  $('done').textContent = filled + ' of 4 details added';
+}
+$('agency').oninput = preview;
 
 async function show() {
   const { data: { session } } = await db.auth.getSession();
   $('auth').hidden = !!session;
   $('agency').hidden = !session;
   $('agency').reset();
-  if (!session) return;
-  const { data, error } = await db.from('agencies').select('*').maybeSingle();
-  if (error) return say(error.message);
-  if (data) fields.forEach(f => $(f).value = data[f] || '');
+  if (session) {
+    const { data, error } = await db.from('agencies').select('*').maybeSingle();
+    if (error) say(error.message);
+    if (data) fields.forEach(f => $(f).value = data[f] || '');
+  }
+  preview();
 }
 
-$('auth').onsubmit = async e => {
-  e.preventDefault();
-  const signUp = e.submitter.value === 'up';
+$('auth').addEventListener('submit', async () => {
+  if (!db) return;
+  $('go').disabled = true;
   say('Please wait...');
-  const creds = { email: $('email').value, password: $('password').value };
-  const { data, error } = signUp
+  const creds = { email: $('email').value.trim(), password: $('password').value };
+  const { data, error } = mode === 'up'
     ? await db.auth.signUp(creds)
     : await db.auth.signInWithPassword(creds);
+  $('go').disabled = false;
   if (error) return say(error.message);
   say(data.session ? '' : 'Check your email to confirm, then sign in.');
   show();
-};
+});
 
-$('agency').onsubmit = async e => {
-  e.preventDefault();
+$('agency').addEventListener('submit', async () => {
+  say('Saving...');
   const { data: { user } } = await db.auth.getUser();
+  if (!user) return say('Please sign in again.');
   const row = { owner_id: user.id };
   fields.forEach(f => row[f] = $(f).value.trim());
   const { error } = await db.from('agencies').upsert(row, { onConflict: 'owner_id' });
-  say(error ? error.message : 'Agency saved.');
-};
+  say(error ? error.message : 'Profile saved.');
+});
 
 $('out').onclick = async () => { await db.auth.signOut(); say(''); show(); };
-show();
+if (db) show();
 </script>
 </body>
 </html>
