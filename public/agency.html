@@ -1,5 +1,42 @@
 <!doctype html>
 <html lang="en">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<style>
+h1,h2,.brand{font-family:'Bricolage Grotesque',Sora,sans-serif;letter-spacing:-.02em}
+h1{font-size:clamp(2.4rem,5vw,4.4rem);font-weight:800;line-height:1.02;text-wrap:balance}
+.hero p{font-size:1.1rem}
+.hero{position:relative;overflow:hidden}
+.hero>*{position:relative}
+.hero::before,.hero::after{content:"";position:absolute;width:22rem;height:22rem;border-radius:50%;filter:blur(70px);opacity:.28;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+.hero::before{background:#70d6bd;top:-8rem;right:-6rem}
+.hero::after{background:#e6c584;bottom:-10rem;left:-8rem;animation-delay:-6s}
+.hero>*,.panel{animation:rise .8s cubic-bezier(.2,.7,.2,1) backwards}
+.hero>:nth-child(2){animation-delay:.12s}
+.hero>:nth-child(3){animation-delay:.24s}
+.panel{animation-delay:.2s;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:1.8rem;box-shadow:0 30px 60px -30px #0006}
+#auth,#agency{animation:rise .5s ease backwards}
+.node{animation:float 5s ease-in-out infinite}
+.node:nth-of-type(2n){animation-delay:-1.6s}
+.node:nth-of-type(3n){animation-delay:-3.2s}
+.node:hover,.node:focus{filter:drop-shadow(0 0 8px #70d6bd)}
+input,textarea,button{transition:border-color .25s,box-shadow .25s,transform .2s,filter .25s,background-color .25s,color .25s}
+input:focus,textarea:focus{box-shadow:0 0 0 5px #70d6bd33}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.98)}
+#go,#agency button:not(.link){background:linear-gradient(110deg,#0f2d34,#23686a,#0f2d34);background-size:200%;animation:sheen 6s ease-in-out infinite alternate}
+.chips span{animation:rise .35s ease backwards}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes drift{to{transform:translate(-4rem,4rem) scale(1.25)}}
+@keyframes sheen{to{background-position:100%}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelector('h1').textContent = 'Great creators deserve great brand deals.';
+  document.querySelector('.hero p').textContent = 'Shape your agency profile, name the brands you want and build from one focused workspace.';
+});
+</script>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
