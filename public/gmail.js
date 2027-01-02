@@ -1,4 +1,4 @@
-const GOOGLE_CLIENT_ID = 'PASTE_CLIENT_ID';
+const GOOGLE_CLIENT_ID = '817601588681-g8crrophj7qn45v4fuomln5mssd1l9m8.apps.googleusercontent.com';
 let gmailToken = '', tokenClient;
 
 const gsi = document.createElement('script');
